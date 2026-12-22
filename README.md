@@ -25,7 +25,7 @@ en [/documentacion](https://playground.calidadsinhumo.com/documentacion).
 El módulo de registro cubre desde los requisitos hasta tres niveles de pruebas automatizadas:
 
 1. **Documentación y casos:** nace en `docs/HU-registro.md` (`REQ-R01`–`REQ-R07`). De ahí salen los 28 casos E2E (`docs/casos-registro.md`, auditados en `docs/revision-registro.md`) y su mapeo para API (`docs/casos-api-registro.md` junto con `docs/contrato-api.md` §4).
-2. **Pruebas E2E (UI):** `tests/e2e/registro-casos.spec.ts` usa el Page Object `pages/registrocasos.page.ts` (vía fixture `registroCasosPage`) para validar los 28 escenarios en pantalla (`C01`–`C28`).
+2. **Pruebas E2E (UI):** `tests/e2e/registro-casos.spec.ts` usa el Page Object `pages/registrocasos.page.ts` (vía fixture `registroCasosPage`) para validar los 28 escenarios en pantalla (`C01`–`C28`). La corrida registró **25 pasados y 3 fallidos**: C24 (BUG-REG-01, no se limpia Nombre completo), C06 (BUG-REG-02, falta el mensaje para contraseña de 65 caracteres) y C18 (BUG-REG-03, falta el mensaje para email sin punto en el dominio). Consulta la [salida del run](evidence/validacion-registro-casos.txt), el [resumen de ejecución](reports/reporte-registrocasos.md) y el [reporte de bugs](reports/bugs-registro.md).
 3. **Pruebas API:** `tests/api/register.api.spec.ts` usa `services/register.service.ts` (fixture `registroApi`) contra `POST https://academia-sin-humo.vercel.app/api/register` en los 8 casos con status definido en el contrato (`201` éxito y `422` correo duplicado). `C24` (limpiar formulario) es solo UI.
 4. **Pruebas integradas (API + UI):** `tests/integrado/registro-consistencia.spec.ts` valida los 3 flujos críticos de punta a punta sobre `https://academia-sin-humo.vercel.app` compartiendo sesión (`page.request`): alta en API → rechazo en UI, alta en UI → `422` en API, y alta en API → inicio de sesión en `/login`.
 
@@ -61,6 +61,7 @@ qa-automation-portfolio-main/
 |
 ├── evidence/   "Evidencia de HTML y validaciones"
 │   └── registro-form.html
+│   └── validacion-registro-casos.txt
 |
 ├── pages/ "Page Objects"
 │   ├── registro.page.ts
@@ -71,7 +72,8 @@ qa-automation-portfolio-main/
 |
 ├── reports/ "Reportes de ejecución y revisión"
 │   └── reporte-registrocasos.md
-│   └── reporte-ejecuciones-registro.md  
+│   └── reporte-ejecuciones-registro.md
+│   └── bugs-registro.md
 
 ├── tests/  "Tests de Playwright"
 │   ├── fixtures.ts
@@ -99,7 +101,7 @@ qa-automation-portfolio-main/
 | S1 | Criterio para validar salidas de IA | `evidence/s1-validacion-ia.md` · `docs/prompt-template.md` |
 | S2 | Reporte de las las pruebas ejecutadaad | `reports/reporte-registrocasos.md` |
 | S3 | Procedimiento para elegir selectores | `docs/mapa-selectores.md` (primera mitad) |
-| S4 | Locators semánticos comprobados en el registro real | `tests/registro-casos.spec.ts` |
+| S4 | Locators semánticos comprobados en el registro real | `tests/e2e/registro-casos.spec.ts` |
 | S5 | JavaScript esencial y orden de ejecución asíncrona | `tests/orden-ejecucion.spec.ts` · `docs/js-esencial.md` |
 | S6 | Lectura del contrato de la API | `docs/contrato-api.md` |
 | S7 | Sistema de la IA en el repo y priorización por riesgo | `.agents/agents.md` · `.agents/rules/criterio-qa.md` · `.agents/skills/priorizar-automatizacion/` · `docs/estrategia-automatizacion.md` |
